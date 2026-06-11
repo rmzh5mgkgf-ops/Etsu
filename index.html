@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>越 / etsu — shoshin</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Serif JP', Georgia, serif;
+    background: #F7F5F0;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 3rem;
+  }
+  .logo {
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    font-weight: 400;
+  }
+  .logo span {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: #888;
+    display: block;
+    margin-top: 2px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+  nav ul a {
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: #888;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: #1a1a1a; }
+
+  /* HERO */
+  .hero {
+    padding: 4rem 3rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .hero-text h1 {
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-text h1 em {
+    font-style: normal;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    color: #888;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+  }
+  .hero-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #666;
+    max-width: 320px;
+    font-weight: 300;
+  }
+
+  /* HERO IMAGE */
+  .hero-image { position: relative; }
+  .img-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: #ddd8cf;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+  .img-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.3), transparent 50%);
+  }
+  .img-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.8);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .img-caption {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: #e0dbd3;
+    margin: 3rem;
+  }
+
+  /* POSTS */
+  .posts { padding: 0 3rem 4rem; }
+  .posts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2.5rem;
+  }
+  .posts-header h2 {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    color: #888;
+    text-transform: uppercase;
+  }
+  .posts-header a {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    color: #888;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .post-card { cursor: pointer; }
+  .post-img {
+    width: 100%;
+    aspect-ratio: 3/2;
+    background: #e8e3db;
+    margin-bottom: 1rem;
+    transition: opacity 0.2s;
+  }
+  .post-img.v2 { background: #d4cfc8; }
+  .post-img.v3 { background: #ccc8bf; }
+  .post-card:hover .post-img { opacity: 0.85; }
+  .post-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .post-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #999;
+  }
+  .post-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    color: #bbb;
+  }
+  .post-title {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .post-excerpt {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #888;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ABOUT */
+  .about-strip {
+    margin: 0 3rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid #e0dbd3;
+    border-bottom: 1px solid #e0dbd3;
+    display: flex;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #bbb;
+    min-width: 60px;
+    padding-top: 0.25rem;
+  }
+  .about-text {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: #555;
+    font-weight: 300;
+    max-width: 560px;
+  }
+  .about-text strong {
+    font-weight: 400;
+    color: #333;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  footer p {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    color: #bbb;
+    letter-spacing: 0.1em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.5rem; }
+    nav ul { gap: 1rem; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 2rem 1.5rem;
+      gap: 2rem;
+    }
+    .hero-text h1 { font-size: 3.5rem; }
+    .posts { padding: 0 1.5rem 3rem; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .divider { margin: 2rem 1.5rem; }
+    .about-strip { margin: 0 1.5rem; gap: 2rem; }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    越
+    <span>etsu / shoshin</span>
+  </div>
+  <ul>
+    <li><a href="#">旅</a></li>
+    <li><a href="#">食</a></li>
+    <li><a href="#">音楽</a></li>
+    <li><a href="#">日常</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>
+      <em>crossing, living</em>
+      越える<br>ことで<br>生きる
+    </h1>
+    <p class="hero-desc">中国に生まれ、日本で育った。ふたつの場所を越え、いまもどこかを越えながら書いている。旅、食、音楽、日常。経験を消費で終わらせないために。</p>
+  </div>
+  <div class="hero-image">
+    <div class="img-placeholder">
+      <div>
+        <span class="img-tag">旅 / travel</span>
+        <span class="img-caption">写真が入ります</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="posts">
+  <div class="posts-header">
+    <h2>最近の記事</h2>
+    <a href="#">すべて見る →</a>
+  </div>
+  <div class="posts-grid">
+    <div class="post-card">
+      <div class="post-img"></div>
+      <div class="post-meta">
+        <span class="post-tag">食</span>
+        <span class="post-date">2025.06</span>
+      </div>
+      <div class="post-title">ミシュランなのに相席。香港で食べた鵞鳥の話。</div>
+      <p class="post-excerpt">香港に来た理由は、鵞鳥スライスを食べることが半分を占めていた。</p>
+    </div>
+    <div class="post-card">
+      <div class="post-img v2"></div>
+      <div class="post-meta">
+        <span class="post-tag">旅</span>
+        <span class="post-date">2025.05</span>
+      </div>
+      <div class="post-title">記事タイトルがここに入ります</div>
+      <p class="post-excerpt">記事の書き出しがここに入ります。次の記事を書いたら更新しましょう。</p>
+    </div>
+    <div class="post-card">
+      <div class="post-img v3"></div>
+      <div class="post-meta">
+        <span class="post-tag">日常</span>
+        <span class="post-date">2025.04</span>
+      </div>
+      <div class="post-title">記事タイトルがここに入ります</div>
+      <p class="post-excerpt">記事の書き出しがここに入ります。次の記事を書いたら更新しましょう。</p>
+    </div>
+  </div>
+</section>
+
+<div class="about-strip">
+  <span class="about-label">about</span>
+  <p class="about-text"><strong>しょうしん。</strong> 5歳まで中国で過ごし、その後日本へ。ふたつの文化を自然に身につけたまま、いまここにいる。中国でもなく、日本でもなく、そのあいだから見える景色を書いていく。旅、食、音楽、日常。越えてきた目線で切り取ったものを、ここに残していく。</p>
+</div>
+
+<footer>
+  <p>越 / etsu — shoshin</p>
+  <p>© 2025</p>
+</footer>
+
+</body>
+</html>
